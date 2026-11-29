@@ -20,4 +20,6 @@ artifact_available: false
 artifact_evaluated_functional: true
 artifact_evaluated_reusable: false
 results_reproduced: true
+links:
+  PDF: /assets/pdf/cxlssd-micro26.pdf
 ---

@@ -18,6 +18,7 @@ authors:
   - Nam Sung Kim
 links:
   Paper: https://dl.acm.org/doi/10.1145/3620666.3651325
+  PDF: /assets/pdf/tarot-asplos24.pdf
 artifact_available: true
 artifact_evaluated_functional: true
 artifact_evaluated_reusable: false

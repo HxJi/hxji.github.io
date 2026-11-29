@@ -14,6 +14,7 @@ authors:
   - Nam Sung Kim
 links:
   Paper: https://dl.acm.org/doi/abs/10.1145/3725843.3756102
+  PDF: /assets/pdf/cxlnic-micro25.pdf
 artifact_available: false
 artifact_evaluated_functional: true
 artifact_evaluated_reusable: false
