@@ -6,7 +6,7 @@ navbar_name_svg: true                 # 导航栏用转曲 SVG 渲染中文名�
 
 positions:
 - name: Memory System Research Group, SK&nbsp;hynix&nbsp;America
-- name: Computer Architecture and Systems Researcher
+- name: AI System Staff Engineer
 
 email: "first_name dot last_name at sk dot com"
 cv_link: /assets/pdf/resume.pdf
@@ -19,7 +19,7 @@ orcid: 0009-0008-8402-0127
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    I am currently with the
+    I am currently an AI System Staff Engineer in the
     <a href="https://research.skhynix.com/research_areas/memory_systems_research?index=0" target="_blank">Memory System Research Group</a>
     at <a href="https://www.skhynix.com" target="_blank">SK hynix America</a>.
     My research interests include computer architecture, memory systems, Compute Express Link (CXL),
@@ -72,7 +72,7 @@ education:
 experience:
 - name: SK hynix America
   logo: /assets/images/badges/hynix.png
-  position: Memory System Research Group
+  position: AI System Staff Engineer, Memory System Research Group
   date: Aug. 2025 - Present
 - name: Meta
   logo: /assets/images/badges/meta.svg
