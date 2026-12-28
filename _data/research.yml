@@ -1,0 +1,108 @@
+# Research themes shown on the homepage snapshot and the Research page.
+# `pub` is the file name of the entry in _publications/ without ".md"; the venue tag,
+# title, authorship badge, artifact note and links are read from that entry.
+# `featured` items get their own block with an impact line; `also` items are short chips.
+# The overview figure lists featured and also items; `figure: false` keeps an item out of it.
+
+thesis: >-
+  I tackle the memory capacity and bandwidth walls in AI and data-intensive computing
+  through cross-stack hardware–software co-design. My work spans in/near-memory computing,
+  memory interconnects, and system-level memory management, and I am now exploring
+  emerging memory technologies.
+grounding: >-
+  I ground these designs in prototypes built on commercial CXL devices, FPGAs, and commodity DRAM.
+
+topics:
+- id: cxl
+  title: CXL Systems
+  icon: fa-memory
+  layer: Memory interconnect
+  short: Turning CXL devices into active partners of the host CPU.
+  summary: >-
+    Turning CXL devices into active partners of the host CPU, from characterization on real hardware
+    to new system designs.
+  featured:
+  - name: CXL AnySSD
+    pub: 2026-cxl-anyssd
+    impact: >-
+      Hardware prototype with 1.7× lower latency than an industry CXL SSD at comparable bandwidth,
+      and 3.1× higher query throughput for vector search.
+  - name: CXL-NIC
+    pub: 2025-cxl-nic
+    impact: >-
+      FPGA prototypes cut the tail latency of packet processing and application requests
+      by 49% and 39% over a commodity PCIe NIC.
+  - name: CXL Type-2
+    pub: 2024-ji2024cxl
+    impact: >-
+      Offloading kernel memory deduplication and compression over CXL practically eliminates the Redis
+      tail-latency increase caused by their CPU-based (4.5–10.3×) and PCIe-based (up to 8.1×) versions.
+      Presented at the OCP Global Summit.
+  also:
+  - name: CXL Memory
+    pub: 2023-sun2023demystifying
+    note: >-
+      <a href="https://scholar.google.com/citations?user=tJwsCPYAAAAJ" target="_blank">300+ citations</a>
+  - name: Don't Wait!
+    pub: 2027-cxl-deliver
+  - name: MAC
+    pub: 2026-mac
+  - name: CXL host agent
+    figure: false
+    pub: 2026-olivi2026characterizing
+  - name: X-PPR
+    figure: false
+    pub: 2025-cxl-fix
+  - name: TAROT
+    pub: 2024-song2024tarot
+
+- id: ai
+  title: Memory-Centric AI Systems
+  filter_label: AI Systems
+  icon: fa-brain
+  layer: Memory & compute hardware
+  short: Moving the data-intensive operations of AI workloads closer to where the data resides.
+  summary: >-
+    Moving the data-intensive operations of AI workloads closer to where the data resides.
+  featured:
+  - name: C3
+    pub: 2026-c3
+    impact: >-
+      Splits LLM inference between the host CPU and unmodified DDR4 DIMMs. A measurement-calibrated model
+      shows up to 3.2× higher throughput and 6.3× better energy efficiency than CPU execution on quantized
+      LLM inference. Demonstrated by SK hynix at CES 2026 and SC 2026.
+  - name: AMG
+    pub: 2026-amg
+  also:
+  - name: UPS
+    pub: 2027-ups
+  - name: PAGE
+    pub: 2026-he2026page
+  - name: Graphite
+    pub: 2022-gong2022graphite
+
+- id: services
+  title: Accelerating Datacenter System Services
+  filter_label: Datacenter System Services
+  icon: fa-microchip
+  layer: System software
+  short: Hardware–software co-design of system services around the accelerators already in servers.
+  summary: >-
+    Hardware–software co-design that rebuilds system services, such as memory deduplication and
+    compression, around the accelerators already in datacenter servers.
+  featured:
+  - name: Para-ksm
+    pub: 2025-ji2025ksm
+    impact: >-
+      Increases the memory saved per CPU cycle by 31–50%.
+  - name: STYX
+    pub: 2023-ji2023styx
+    impact: >-
+      Cuts the 99th-percentile latency of co-running applications by 55–89% while preserving the memory savings.
+  also:
+  - name: DSA deduplication
+    pub: 2025-dsa-ksm
+  - name: QAT compression
+    pub: 2025-qat-compress
+  - name: HAL
+    pub: 2024-huang2024hal

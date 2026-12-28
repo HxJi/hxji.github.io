@@ -2,6 +2,7 @@
 title: "Cooperative memory deduplication with Intel Data Streaming Accelerator"
 date: 2025-06-01 12:00:00 +0000
 selected: false
+area: services
 pub: "IEEE Computer Architecture Letters (CAL)"
 pub_date: "2025"
 authors:

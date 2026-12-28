@@ -1,0 +1,43 @@
+{%- comment -%} Stack overview: workloads on top, one band per research theme ordered by
+system layer, prototypes at the bottom. Pure HTML/CSS so it follows the light/dark theme. {%- endcomment -%}
+{%- assign research = site.data.research -%}
+{%- assign layer_order = "services,cxl,ai" | split: "," -%}
+<figure class="research-figure" aria-label="Overview of research themes across the system stack">
+    <div class="rf-cap rf-top">
+        <span class="rf-cap-label">Workloads</span>
+        <span>LLM inference</span><span>Vector search</span><span>Big-data analytics</span><span>Cloud services</span>
+    </div>
+    <div class="rf-stack">
+        <div class="rf-axis"><span>Hardware–software co-design</span></div>
+        <div class="rf-bands">
+            {%- for lid in layer_order -%}
+            {%- for topic in research.topics -%}
+            {%- if topic.id == lid %}
+            <a class="rf-band topic-{{ topic.id }}" href="#topic-{{ topic.id }}">
+                <div class="rf-layer">{{ topic.layer | escape }}</div>
+                <div class="rf-title"><i class="fas {{ topic.icon }}"></i> {{ topic.title }}</div>
+                <div class="rf-projects">
+                    {%- for f in topic.featured -%}
+                    {%- assign p = site.publications | where: "slug", f.pub | first -%}
+                    {%- capture vt -%}{% include widgets/venue_tag.html item=p %}{%- endcapture %}
+                    <span class="rf-featured">{{ f.name }} <em>{{ vt | strip }}</em></span>
+                    {%- endfor -%}
+                    {%- for f in topic.also -%}
+                    {%- unless f.figure == false -%}
+                    {%- assign p = site.publications | where: "slug", f.pub | first -%}
+                    {%- capture vt -%}{% include widgets/venue_tag.html item=p %}{%- endcapture %}
+                    <span>{{ f.name }} <em>{{ vt | strip }}</em></span>
+                    {%- endunless -%}
+                    {%- endfor %}
+                </div>
+            </a>
+            {%- endif -%}
+            {%- endfor -%}
+            {%- endfor %}
+        </div>
+    </div>
+    <div class="rf-cap rf-bottom">
+        <span class="rf-cap-label">Prototypes</span>
+        <span>Commercial CXL devices</span><span>FPGAs</span><span>Commodity DRAM</span>
+    </div>
+</figure>

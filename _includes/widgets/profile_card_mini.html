@@ -49,6 +49,11 @@
                         {{ site.data.profile.primary_name }}
                     </div>
                 </div>
+                {% if site.data.profile.name_pronunciation and site.data.profile.name_pronunciation != "" %}
+                <div class="row">
+                    <div class="col text-center name-pronunciation" title="Pronunciation"><i class="fas fa-volume-low"></i> {{ site.data.profile.name_pronunciation }}</div>
+                </div>
+                {% endif %}
 
                 <div class="row small">
                     <div class="col text-center">

@@ -3,7 +3,7 @@
 
 <div class="my-3 bg-white shadow-sm rounded-xl">
     <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-rss"></i> News</h6>
-    <div class="px-3 pb-1 news-body">
+    <div class="px-3 pb-1 news-body news-scroll" tabindex="0" role="region" aria-label="News, scrollable">
         {% for year in news_by_year %}
         <div class="media py-1 {% if not_first -%}border-top border-gray{%- endif %}">
             {% assign not_first = true %}
@@ -11,7 +11,7 @@
             <div class="media-body">
                 {% for item in year.items %}
                 <div class="my-1 d-flex{% if item.highlight %} news-highlight{% endif %}">
-                    <div>{% if item.highlight %}<i class="fas fa-star news-highlight-icon"></i>{% endif %}{% if item.venue %}<span class="venue-tag">[{{ item.venue }}]</span> {% endif %}{{ item.title }}</div>
+                    <div>{% assign ntype = item.type | default: 'paper' %}<span class="news-type news-type-{{ ntype }}">{% case ntype %}{% when 'service' %}Service{% when 'award' %}Honor{% when 'talk' %}Talk{% else %}Paper{% endcase %}</span> {{ item.title }}</div>
                     <div class="ml-auto mt-auto text-muted no-break"><i>{{ item.date | date: "%b %d" }}</i></div>
                 </div>
                 {% endfor %}

@@ -10,13 +10,35 @@ body_attr: >-
 
 <div class="row">
     <div class="col-12 col-lg-10">
+        <div class="pub-filters bg-white shadow-sm rounded-xl mt-4 p-3" id="pub-filters">
+            <div class="pub-filter-row" data-filter="area">
+                <span class="pub-filter-label">Area</span>
+                <button type="button" class="pub-filter-btn active" data-value="all">All</button>
+                {% for topic in site.data.research.topics %}
+                <button type="button" class="pub-filter-btn" data-value="{{ topic.id }}">{{ topic.filter_label | default: topic.title }}</button>
+                {% endfor %}
+                <button type="button" class="pub-filter-btn" data-value="other">Other</button>
+            </div>
+            <div class="pub-filter-row" data-filter="role">
+                <span class="pub-filter-label">Role</span>
+                <button type="button" class="pub-filter-btn active" data-value="all">All</button>
+                <button type="button" class="pub-filter-btn" data-value="lead">Leading</button>
+                <button type="button" class="pub-filter-btn" data-value="collab">Collaborative</button>
+            </div>
+            <div class="pub-filter-count text-muted small" id="pub-filter-count"></div>
+        </div>
+
         {% for year in pubs_by_year %}
-        {% assign num_papers = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in year.items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
+        <div class="pub-year" data-year="{{ year.name }}">
+            <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
+            <div class="my-0 p-0 bg-white shadow-sm rounded-xl pub-year-list">
+                {% for item in year.items %}
+                {%- capture au -%}{%- include widgets/authorship.html item=item sole=true -%}{%- endcapture -%}
+                <div class="pub-entry" data-area="{{ item.area | default: 'other' }}" data-role="{% if au != '' %}lead{% else %}collab{% endif %}">
+                    {% include widgets/publication_item.html item=item first=forloop.first last=forloop.last %}
+                </div>
+                {% endfor %}
+            </div>
         </div>
         {% endfor %}
     </div>
@@ -24,9 +46,59 @@ body_attr: >-
     <div class="col-2 d-none d-lg-block">
         <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
             {% for year in pubs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
+            <a class="nav-link d-block" href="#year-{{ year.name }}" data-year-link="{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
         </div>
     </div>
 
 </div>
+
+<script>
+(function () {
+    var state = { area: 'all', role: 'all' };
+    var params = new URLSearchParams(window.location.search);
+    ['area', 'role'].forEach(function (k) { if (params.get(k)) state[k] = params.get(k); });
+
+    function apply() {
+        var shown = 0, total = 0;
+        document.querySelectorAll('.pub-year').forEach(function (year) {
+            var visible = [];
+            year.querySelectorAll('.pub-entry').forEach(function (e) {
+                total++;
+                var ok = (state.area === 'all' || e.dataset.area === state.area) &&
+                         (state.role === 'all' || e.dataset.role === state.role);
+                e.style.display = ok ? '' : 'none';
+                e.classList.remove('pub-last');
+                if (ok) visible.push(e);
+            });
+            if (visible.length) visible[visible.length - 1].classList.add('pub-last');
+            shown += visible.length;
+            year.style.display = visible.length ? '' : 'none';
+            var link = document.querySelector('[data-year-link="' + year.dataset.year + '"]');
+            if (link) link.style.display = visible.length ? '' : 'none';
+        });
+        document.querySelectorAll('.pub-filter-row').forEach(function (row) {
+            row.querySelectorAll('.pub-filter-btn').forEach(function (b) {
+                b.classList.toggle('active', b.dataset.value === state[row.dataset.filter]);
+            });
+        });
+        document.getElementById('pub-filter-count').textContent =
+            shown === total ? total + ' publications' : 'Showing ' + shown + ' of ' + total + ' publications';
+    }
+
+    document.querySelectorAll('.pub-filter-row').forEach(function (row) {
+        row.addEventListener('click', function (ev) {
+            var b = ev.target.closest('.pub-filter-btn');
+            if (!b) return;
+            state[row.dataset.filter] = b.dataset.value;
+            var q = new URLSearchParams();
+            if (state.area !== 'all') q.set('area', state.area);
+            if (state.role !== 'all') q.set('role', state.role);
+            var qs = q.toString();
+            history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+            apply();
+        });
+    });
+    apply();
+})();
+</script>

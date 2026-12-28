@@ -1,0 +1,26 @@
+{%- assign research = site.data.research -%}
+<div class="my-3 bg-white shadow-sm rounded-xl research-snapshot">
+    <h6 class="p-3 mb-0 border-bottom border-gray">Research Highlights
+        <a href="{{ 'research' | relative_url }}">(details <i class="fas fa-angle-double-right"></i>)</a>
+    </h6>
+    <div class="px-3 pt-3 pb-2">
+        {% for topic in research.topics %}
+        <div class="research-snapshot-row topic-{{ topic.id }}">
+            <div class="research-snapshot-icon"><i class="fas {{ topic.icon }}"></i></div>
+            <div class="research-snapshot-body">
+                <div><a class="research-snapshot-title" href="{{ 'research' | relative_url }}#topic-{{ topic.id }}">{{ topic.title }}</a>
+                    <span class="research-snapshot-short">{{ topic.short }}</span></div>
+                <div class="research-chips">
+                    {%- for f in topic.featured -%}
+                    {%- assign p = site.publications | where: "slug", f.pub | first -%}
+                    {%- capture vt -%}{%- include widgets/venue_tag.html item=p -%}{%- endcapture -%}
+                    <a class="research-chip" href="{{ 'publications' | relative_url }}#pub-{{ f.pub }}" title="{{ p.title | escape }}"><strong>{{ f.name }}</strong> <span class="chip-venue">{{ vt }}</span></a>
+                    {% endfor -%}
+                    {%- assign area_pubs = site.publications | where: "area", topic.id -%}
+                    <a class="research-more-inline" href="{{ 'publications' | relative_url }}?area={{ topic.id }}">all {{ area_pubs | size }} papers <i class="fas fa-angle-double-right"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

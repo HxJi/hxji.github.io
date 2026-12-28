@@ -2,6 +2,7 @@
 title: "Graphite: optimizing graph neural networks on CPUs through cooperative software-hardware techniques"
 date: 2022-06-01 12:00:00 +0000
 selected: false
+area: ai
 pub: "49th Annual International Symposium on Computer Architecture (ISCA)"
 pub_date: "2022"
 authors:

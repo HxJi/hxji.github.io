@@ -2,6 +2,7 @@
 title: "TAROT: A CXL SmartNIC-Based Defense Against Multi-bit Errors by Row-Hammer Attacks"
 date: 2024-06-01 12:00:00 +0000
 selected: false
+area: cxl
 pub: "29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)"
 pub_date: "2024"
 authors:

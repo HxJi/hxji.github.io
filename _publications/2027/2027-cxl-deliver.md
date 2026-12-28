@@ -2,6 +2,7 @@
 title: "Don't Wait! Let CXL Deliver the Data for You"
 date: 2027-03-01 12:00:00 +0000
 selected: false
+area: cxl
 pub: "33rd IEEE International Symposium on High-Performance Computer Architecture (HPCA)"
 pub_date: "2027"
 authors:

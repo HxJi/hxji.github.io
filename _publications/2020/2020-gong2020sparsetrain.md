@@ -2,6 +2,7 @@
 title: "SparseTrain: Leveraging dynamic sparsity in software for training DNNs on general-purpose SIMD processors"
 date: 2020-06-01 12:00:00 +0000
 selected: false
+area: ai
 pub: "ACM International Conference on Parallel Architectures and Compilation Techniques (PACT)"
 pub_date: "2020"
 authors:

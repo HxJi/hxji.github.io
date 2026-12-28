@@ -2,6 +2,7 @@
 title: "X-PPR: Post Package Repair for CXL Memory"
 date: 2025-06-01 12:00:00 +0000
 selected: false
+area: cxl
 pub: "IEEE Computer Architecture Letters (CAL)"
 pub_date: "2025"
 authors:

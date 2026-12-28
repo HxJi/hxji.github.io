@@ -1,0 +1,11 @@
+{%- comment -%} Short venue tag, e.g. HPCA'27. Override with `venue_short` in front matter. {%- endcomment -%}
+{%- assign _p = include.item -%}
+{%- if _p.venue_short -%}
+  {{- _p.venue_short -}}
+{%- elsif _p.pub contains "(" -%}
+  {%- assign _abbr = _p.pub | split: "(" | last | split: ")" | first -%}
+  {%- assign _yy = _p.pub_date | slice: 2, 2 -%}
+  {{- _abbr | append: "'" | append: _yy -}}
+{%- else -%}
+  {{- _p.pub_date -}}
+{%- endif -%}

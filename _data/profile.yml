@@ -1,4 +1,6 @@
 primary_name: "Houxiang Ji"
+# Shown under the name on the profile card. Leave empty to hide.
+name_pronunciation: "hoh-shyahng jee"
 secondary_name: ""
 navbar_name: "Houxiang Ji (姬厚祥)"   # 纯文本，用于 <title> 标签
 navbar_name_cn: "姬厚祥"              # 中文名纯文本（无障碍朗读 / 复制粘贴用）
@@ -22,12 +24,12 @@ short_bio: >-
     I am currently an AI System Staff Engineer in the
     <a href="https://research.skhynix.com/research_areas/memory_systems_research?index=0" target="_blank">Memory System Research Group</a>
     at <a href="https://www.skhynix.com" target="_blank">SK hynix America</a>.
-    My research interests lie in computer systems and architecture, including AI systems, memory systems,
-    hardware–software co-design, heterogeneous computing, and Compute Express Link (CXL).
+    My research is in computer systems and architecture. I tackle the memory capacity and bandwidth
+    walls in AI and data-intensive computing through cross-stack hardware–software co-design.
+    My work spans in/near-memory computing, memory interconnects such as Compute Express Link (CXL),
+    and system-level memory management, and I am now exploring emerging memory technologies.
     In 2026, I was inducted into the
     <a href="https://www.sigmicro.org/awards/microhof.php" target="_blank">MICRO Hall of Fame</a>.
-    I serve on the program committees of systems and architecture conferences such as OSDI, MICRO, and HPCA,
-    and on artifact evaluation committees such as OSDI and ASPLOS.
   </p>
   <p>
     I received my Ph.D. in computer science from the
@@ -43,6 +45,9 @@ short_bio: >-
     I have worked as a visiting researcher at <a href="https://about.meta.com/" target="_blank">Meta</a>
     and as a research intern at <a href="https://luminous-co.squarespace.com" target="_blank">Luminous Computing</a>
     and <a href="https://www.intel.com/content/www/us/en/research/overview.html" target="_blank">Intel Labs</a>.
+  </p>
+  <p>
+    I set aside time each week to chat with students and junior researchers about research in memory and AI systems. Feel free to reach out.
   </p>
 
 portrait_url: /assets/images/photos/portrait-1.jpg
@@ -89,25 +94,22 @@ experience:
   position: Research Intern, Security and Privacy Research
   date: May 2020 - Aug. 2020
 
-# Honors & Awards are intentionally hidden from the homepage for a cleaner layout.
-# Keep the list below for future reuse, for example on a CV or dedicated awards page.
-# awards:
-# - name: Best Demo Award, SRC/DARPA PRISM Center Annual Review
-#   date: 2023
-# - name: UIUC CS PhD Fellowship
-#   date: 2023
-# - name: USENIX OSDI/ATC 2023 Travel Grant
-#   date: 2023
-# - name: IEEE ISCA 2019 Travel Grant
-#   date: 2019
-# - name: Ray Ozzie Computer Science Fellowship, UIUC
-#   date: 2018
-# - name: Zhiyuan Honor Degree of B.Sc. in Computer Science, SJTU
-#   date: 2018
-# - name: Outstanding Graduates, SJTU
-#   date: 2018
-# - name: Zhiyuan Honor Scholarship, SJTU
-#   date: 2015-2017
-# - name: Excellent Undergraduate Scholarship, SJTU
-#   date: 2015-2017
-awards: []
+awards:
+- name: IEEE/ACM MICRO Hall of Fame
+  date: 2026
+- name: Best Demo Award, SRC/DARPA PRISM Center Annual Review
+  date: 2023
+- name: UIUC Computer Science Ph.D. Fellowship
+  date: 2023
+- name: Ray Ozzie Computer Science Fellowship, UIUC
+  date: 2018
+- name: Outstanding Graduate, Shanghai Jiao Tong University
+  date: 2018
+
+service:
+- name: Program Committee
+  items: "OSDI'27, HPCA'27, DAC'27, DATE'27, MICRO'26, DAC'26, ISMM'26, GLSVLSI'26, RTCSA'26, GLSVLSI'25"
+- name: Artifact Evaluation Committee
+  items: "ASPLOS'25, OSDI'24, ATC'24, MICRO'24"
+- name: Journal Reviewer
+  items: "CAL, TACO, TETC, TMC, JETC"

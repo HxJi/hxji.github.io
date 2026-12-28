@@ -1,0 +1,21 @@
+{%- comment -%} "First author" when the bold (self) author is listed first without an
+equal-contribution mark, "Co-first author" when the self entry carries "*", else empty.
+Sole-author entries give "Sole author" only when include.sole is set. {%- endcomment -%}
+{%- assign _p = include.item -%}
+{%- assign _out = "" -%}
+{%- if _p.authors.size > 1 -%}
+  {%- for _a in _p.authors -%}
+    {%- assign _key = _a | remove: "*" | remove: "#" -%}
+    {%- if site.data.authors[_key].bold == true -%}
+      {%- assign _last = _a | remove: "#" | slice: -1, 1 -%}
+      {%- if _last == "*" -%}
+        {%- assign _out = "Co-first author" -%}
+      {%- elsif forloop.first -%}
+        {%- assign _out = "First author" -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- elsif include.sole -%}
+  {%- assign _out = "Sole author" -%}
+{%- endif -%}
+{{- _out -}}

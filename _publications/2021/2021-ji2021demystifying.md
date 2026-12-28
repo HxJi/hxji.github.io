@@ -2,6 +2,7 @@
 title: "Demystifying graph neural networks in recommender systems"
 date: 2021-06-01 12:00:00 +0000
 selected: false
+area: ai
 pub: "University of Illinois at Urbana-Champaign"
 pub_date: "2021"
 venue_short: "M.S. Thesis"
