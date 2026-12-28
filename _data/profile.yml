@@ -22,10 +22,12 @@ short_bio: >-
     I am currently an AI System Staff Engineer in the
     <a href="https://research.skhynix.com/research_areas/memory_systems_research?index=0" target="_blank">Memory System Research Group</a>
     at <a href="https://www.skhynix.com" target="_blank">SK hynix America</a>.
-    My research interests include computer architecture, memory systems, Compute Express Link (CXL),
-    near-memory acceleration, heterogeneous computing, and systems for machine learning.
+    My research interests lie in computer systems and architecture, including AI systems, memory systems,
+    hardware–software co-design, heterogeneous computing, and Compute Express Link (CXL).
     In 2026, I was inducted into the
     <a href="https://www.sigmicro.org/awards/microhof.php" target="_blank">MICRO Hall of Fame</a>.
+    I serve on the program committees of systems and architecture conferences such as OSDI, MICRO, and HPCA,
+    and on artifact evaluation committees such as OSDI and ASPLOS.
   </p>
   <p>
     I received my Ph.D. in computer science from the

@@ -22,6 +22,7 @@ authors:
 links:
   Paper: https://dl.acm.org/doi/abs/10.1145/3613424.3614256
   PDF: /assets/pdf/cxl-micro23.pdf
+  Code: https://github.com/ece-fast-lab/cxl_type3_tests
 artifact_available: true
 artifact_evaluated_functional: true
 artifact_evaluated_reusable: false
